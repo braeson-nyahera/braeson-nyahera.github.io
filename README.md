@@ -51,7 +51,6 @@ keyboard navigation, and dark/paper theme support.
 
 ## Design review
 
-The [editorial and design review](docs/design-review.md) records the articles
-consulted, the patterns found in this portfolio, and the changes made. The site
-uses direct project descriptions, source links, real screenshots, readable labels,
+Design review notes are kept locally in the ignored `docs/` folder. The site uses
+direct project descriptions, source links, real screenshots, readable labels,
 and technical notes instead of repeated marketing cards.
