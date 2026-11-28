@@ -16,7 +16,7 @@ by GitHub Pages or any static web host.
   validation, normalization/deduplication, and daily revenue aggregation.
 - A project registry led by Kenya Retail Market Intelligence and Nairobi Air Quality
   Pipeline, followed by the SmartHealth and MindMate case studies.
-- An operator profile, capability manifest, Medium articles, and contact form.
+- An introduction, tools linked to project evidence, Medium articles, and a contact form.
 - Dark instrument and light paper themes, with the visitor's preference saved locally.
 - Responsive navigation, keyboard focus, reduced-motion support, and a usable
   document when JavaScript is unavailable.
@@ -48,3 +48,10 @@ real messages.
 in headless Chrome at 1440, 768, 375, and 320 pixels. The project registry and
 case studies are checked for responsive layout, working local links, metadata,
 keyboard navigation, and dark/paper theme support.
+
+## Design review
+
+The [editorial and design review](docs/design-review.md) records the articles
+consulted, the patterns found in this portfolio, and the changes made. The site
+uses direct project descriptions, source links, real screenshots, readable labels,
+and technical notes instead of repeated marketing cards.

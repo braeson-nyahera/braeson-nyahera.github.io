@@ -1,22 +1,23 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="An Airflow pipeline that collects Nairobi-area monitoring locations, sensors, and measurements from OpenAQ v3 into Cassandra time-series tables.">
-    <meta name="author" content="Braeson Nyahera">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://braeson-nyahera.github.io/projects/nairobi-air-quality-pipeline.html">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://braeson-nyahera.github.io/projects/nairobi-air-quality-pipeline.html">
-    <meta property="og:title" content="Nairobi Air Quality Pipeline | Braeson Nyahera">
-    <meta property="og:description" content="An Airflow pipeline that collects Nairobi-area monitoring locations, sensors, and measurements from OpenAQ v3 into Cassandra time-series tables.">
-    <meta property="og:site_name" content="Braeson Nyahera">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Nairobi Air Quality Pipeline | Braeson Nyahera">
-    <meta name="twitter:description" content="An Airflow pipeline that collects Nairobi-area monitoring locations, sensors, and measurements from OpenAQ v3 into Cassandra time-series tables.">
-    <title>Nairobi Air Quality Pipeline | Braeson Nyahera</title>
-    <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="An Airflow pipeline that collects Nairobi-area monitoring locations, sensors, and measurements from OpenAQ v3 into Cassandra time-series tables." name="description"/>
+<meta content="Braeson Nyahera" name="author"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://braeson-nyahera.github.io/projects/nairobi-air-quality-pipeline.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="https://braeson-nyahera.github.io/projects/nairobi-air-quality-pipeline.html" property="og:url"/>
+<meta content="Nairobi Air Quality Pipeline | Braeson Nyahera" property="og:title"/>
+<meta content="An Airflow pipeline that collects Nairobi-area monitoring locations, sensors, and measurements from OpenAQ v3 into Cassandra time-series tables." property="og:description"/>
+<meta content="Braeson Nyahera" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Nairobi Air Quality Pipeline | Braeson Nyahera" name="twitter:title"/>
+<meta content="An Airflow pipeline that collects Nairobi-area monitoring locations, sensors, and measurements from OpenAQ v3 into Cassandra time-series tables." name="twitter:description"/>
+<title>Nairobi Air Quality Pipeline | Braeson Nyahera</title>
+<script type="application/ld+json">
 {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
@@ -31,133 +32,129 @@
         "programmingLanguage": "Python"
 }
     </script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e5b567'/%3E%3Ctext x='22' y='72' font-family='monospace' font-size='65' fill='%23171b18'%3EB%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="project-style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e5b567'/%3E%3Ctext x='22' y='72' font-family='monospace' font-size='65' fill='%23171b18'%3EB%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="project-style.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 </head>
 <body class="project-page data-case">
-    <a class="skip-link" href="#project-main">Skip to project</a>
-    <header class="navbar">
-        <nav class="nav-container" aria-label="Main navigation">
-            <a href="../index.html" class="nav-brand" aria-label="Braeson Nyahera home">
-                <span class="brand-logo" aria-hidden="true">BN<span>↳</span></span>
-                <span class="brand-text">BRAESON NYAHERA<small>DATA SYSTEMS ENGINEERING</small></span>
-            </a>
-            <button class="hamburger" aria-expanded="false" aria-controls="nav-menu" type="button">MENU <span aria-hidden="true">+</span></button>
-            <div class="nav-menu" id="nav-menu">
-                <a href="../index.html#work" class="nav-link">01 / Work</a>
-                <a href="../index.html#about" class="nav-link">02 / Operator</a>
-                <a href="../index.html#skills" class="nav-link">03 / Stack</a>
-                <a href="../index.html#articles" class="nav-link">04 / Notes</a>
-                <a href="../index.html#contact" class="nav-link">05 / Contact</a>
-            </div>
-            <button class="theme-toggle" type="button" aria-label="Switch to paper theme">◐ <span>DISPLAY</span></button>
-        </nav>
-    </header>
-    <main class="project-container" id="project-main" tabindex="-1">
-        <a href="../index.html#work" class="back-link">← Back to system registry</a>
-        <section class="project-header" aria-labelledby="project-title">
-            <div class="case-topline"><span>SYS_002 / ENVIRONMENT / DATA PIPELINE</span><span>PROJECT RECORD / 2026</span></div>
-            <h1 class="project-title" id="project-title">Nairobi Air Quality Pipeline<span class="title-period">.</span></h1>
-            <p class="project-subtitle">Air-quality observations only become useful when their time, place, and sensor stay connected. This pipeline follows that chain from the OpenAQ API into structured Cassandra records.</p>
-            <p class="case-scope">SCHEDULED BATCH INGESTION · OPENAQ OBSERVATIONS</p>
-            <div class="case-actions"><a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline" class="btn-primary" target="_blank" rel="noopener noreferrer">Inspect the source <span aria-hidden="true">↗</span></a><a href="#architecture" class="btn-secondary">Trace the pipeline <span aria-hidden="true">↓</span></a></div>
-            <dl class="project-stats">
-                <div class="stat-item"><dt class="stat-label">Source</dt><dd class="stat-value">OpenAQ v3</dd></div>
-                <div class="stat-item"><dt class="stat-label">Orchestration</dt><dd class="stat-value">Airflow</dd></div>
-                <div class="stat-item"><dt class="stat-label">Storage</dt><dd class="stat-value">Cassandra</dd></div>
-                <div class="stat-item"><dt class="stat-label">Environment</dt><dd class="stat-value">Docker</dd></div>
-            </dl>
-        </section>
-        <section class="section case-overview" aria-labelledby="overview-title">
-            <div><p class="eyebrow">01 / THE ENGINEERING BRIEF</p><h2 id="overview-title">The problem.<br>The approach.</h2></div>
-            <div class="case-prose"><p>Environmental measurements are distributed across monitoring locations and their sensors. Collecting a useful history requires traversing that hierarchy, handling paginated responses, and retaining the context of every observation.</p><p>The pipeline discovers OpenAQ locations within a 25 km radius of central Nairobi, retrieves their sensors, and collects sensor measurements. Airflow maps extraction tasks across the discovered records, then writes locations, sensors, and observations to separate Cassandra tables.</p></div>
-        </section>
-        <section class="section" id="architecture" aria-labelledby="architecture-title">
-            <p class="eyebrow">02 / SYSTEM ARCHITECTURE</p>
-            <h2 class="section-title" id="architecture-title">Follow the observation back to its source.</h2>
-            <figure class="architecture-plate">
-                <div class="plate-heading"><span>PIPELINE SCHEMATIC / DAILY AIRFLOW DAG</span><span aria-hidden="true">⊕</span></div>
-                <ol class="architecture-flow">
-                    <li><span class="flow-number">01</span><h3>Locations</h3><p>Discover nearby stations</p><small>Nairobi / 25 km radius</small></li>
-                    <li><span class="flow-number">02</span><h3>Sensors</h3><p>Map tasks per location</p><small>Retain location IDs</small></li>
-                    <li><span class="flow-number">03</span><h3>Measurements</h3><p>Map tasks per sensor</p><small>Paginated OpenAQ requests</small></li>
-                    <li><span class="flow-number">04</span><h3>Prepare records</h3><p>Flatten task results</p><small>Preserve parent identifiers</small></li>
-                    <li><span class="flow-number">05</span><h3>Cassandra</h3><p>Store related records</p><small>Locations / sensors / readings</small></li>
-                </ol>
-                <p class="architecture-feed">ORCHESTRATION → Airflow coordinates discovery, mapped extraction, and the three Cassandra write tasks.</p>
-                <figcaption>The implemented workflow is scheduled daily. It uses OpenAQ’s available observations; station coverage and measurement availability depend on the source.</figcaption>
-            </figure>
-        </section>
-        <section class="section" aria-labelledby="decisions-title">
-            <p class="eyebrow">03 / IMPLEMENTATION NOTES</p>
-            <h2 class="section-title" id="decisions-title">Decisions inside the system.</h2>
-            <div class="features-grid case-decisions">
-                <article class="feature-box"><span class="decision-ref">DECISION / 01</span><h3 class="feature-title">Discover, then fan out</h3><p class="feature-desc">Dynamic task mapping expands sensor extraction over locations, then measurement extraction over the flattened sensor list. The task graph follows the source hierarchy.</p></article>
-                <article class="feature-box"><span class="decision-ref">DECISION / 02</span><h3 class="feature-title">Read beyond the first page</h3><p class="feature-desc">A shared request helper fetches paginated results, checks HTTP responses, and uses a request timeout. A short delay between pages moderates request frequency.</p></article>
-                <article class="feature-box"><span class="decision-ref">DECISION / 03</span><h3 class="feature-title">Keep time and location attached</h3><p class="feature-desc">Sensor and location identifiers are added during extraction. Measurement records retain parameter names, units, coordinates, and the source’s UTC and local time fields.</p></article>
-                <article class="feature-box"><span class="decision-ref">DECISION / 04</span><h3 class="feature-title">Model the sensor history</h3><p class="feature-desc">Measurements use sensor_id as the Cassandra partition key and datetime_from_utc as the clustering key. Records without the required start time are logged and skipped.</p></article>
-            </div>
-        </section>
-        <section class="section" aria-labelledby="model-title">
-            <p class="eyebrow">04 / DATA MODEL</p>
-            <h2 class="section-title" id="model-title">Structure that carries context.</h2>
-            <div class="model-table-wrap" role="region" aria-labelledby="model-title" tabindex="0">
-                <table class="model-table">
-                    <caption>Cassandra model / source context and observations</caption>
-                    <thead><tr><th scope="col">Table</th><th scope="col">Stored context</th><th scope="col">Primary key</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">air_quality_locations</th><td data-label="Stored context">Location name, locality, country, coordinates, and monitoring metadata.</td><td data-label="Primary key">id</td></tr>
-                        <tr><th scope="row">air_quality_sensors</th><td data-label="Stored context">Parent location, parameter, units, and observation date bounds.</td><td data-label="Primary key">id</td></tr>
-                        <tr><th scope="row">air_quality_measurements</th><td data-label="Stored context">Sensor reading, parameter, units, location, and UTC/local observation period.</td><td data-label="Primary key">sensor_id + datetime_from_utc</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-        <section class="section" aria-labelledby="outputs-title">
-            <p class="eyebrow">05 / ANALYTICAL OUTPUT</p>
-            <h2 class="section-title" id="outputs-title">A foundation for environmental analysis.</h2>
-            <div class="case-output-grid">
-                <ul class="output-list">
-                    <li><h3>Location context</h3><p>Inspect the monitoring locations and sensor metadata returned by OpenAQ.</p></li>
-                    <li><h3>Sensor history</h3><p>Retrieve stored observations for an individual sensor using its partition key.</p></li>
-                    <li><h3>Operational visibility</h3><p>Inspect extraction and loading tasks through Airflow, with task retries and Cassandra connection retries in the implementation.</p></li>
-                </ul>
-                <figure class="query-panel"><figcaption>EXAMPLE QUERY / ONE SENSOR’S OBSERVATIONS</figcaption><pre><code>SELECT sensor_id, datetime_from_utc,
+<a class="skip-link" href="#project-main">Skip to project</a>
+<header class="navbar">
+<nav aria-label="Main navigation" class="nav-container">
+<a aria-label="Braeson Nyahera home" class="nav-brand" href="../index.html">
+<span aria-hidden="true" class="brand-logo">BN<span>↳</span></span>
+<span class="brand-text">BRAESON NYAHERA<small>DATA SYSTEMS ENGINEERING</small></span>
+</a>
+<button aria-controls="nav-menu" aria-expanded="false" class="hamburger" type="button">MENU <span aria-hidden="true">+</span></button>
+<div class="nav-menu" id="nav-menu">
+<a class="nav-link" href="../index.html#work">Projects</a>
+<a class="nav-link" href="../index.html#about">About</a>
+<a class="nav-link" href="../index.html#skills">Tools</a>
+<a class="nav-link" href="../index.html#articles">Writing</a>
+<a class="nav-link" href="../index.html#contact">Contact</a>
+</div>
+<button aria-label="Switch to paper theme" class="theme-toggle" type="button">◐ <span>DISPLAY</span></button>
+</nav>
+</header>
+<main class="project-container" id="project-main" tabindex="-1">
+<a class="back-link" href="../index.html#work">← Back to projects</a>
+<section aria-labelledby="project-title" class="project-header">
+<div class="case-topline"><span>SYS_002 / ENVIRONMENT / DATA PIPELINE</span><span>PROJECT RECORD / 2026</span></div>
+<h1 class="project-title" id="project-title">Nairobi Air Quality Pipeline<span class="title-period">.</span></h1>
+<p class="project-subtitle">A scheduled pipeline that collects OpenAQ monitoring locations, sensors, and measurements around Nairobi. Airflow coordinates extraction and Cassandra stores the related records.</p>
+<p class="case-scope">SCHEDULED BATCH INGESTION · OPENAQ OBSERVATIONS</p>
+<div class="case-actions"><a class="btn-primary" href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline" rel="noopener noreferrer" target="_blank">View source <span aria-hidden="true">↗</span></a><a class="btn-secondary" href="#architecture">Architecture <span aria-hidden="true">↓</span></a></div>
+<dl class="project-stats">
+<div class="stat-item"><dt class="stat-label">Source</dt><dd class="stat-value">OpenAQ v3</dd></div>
+<div class="stat-item"><dt class="stat-label">Orchestration</dt><dd class="stat-value">Airflow</dd></div>
+<div class="stat-item"><dt class="stat-label">Storage</dt><dd class="stat-value">Cassandra</dd></div>
+<div class="stat-item"><dt class="stat-label">Environment</dt><dd class="stat-value">Docker</dd></div>
+</dl>
+</section>
+<section aria-labelledby="overview-title" class="section case-overview">
+<div><h2 id="overview-title">Following locations, sensors, and measurements</h2></div>
+<div class="case-prose"><p>Environmental measurements are distributed across monitoring locations and their sensors. Collecting a useful history requires traversing that hierarchy, handling paginated responses, and retaining the context of every observation.</p><p>The pipeline discovers OpenAQ locations within a 25 km radius of central Nairobi, retrieves their sensors, and collects sensor measurements. Airflow maps extraction tasks across the discovered records, then writes locations, sensors, and observations to separate Cassandra tables.</p></div>
+</section>
+<section aria-labelledby="architecture-title" class="section" id="architecture">
+
+<h2 class="section-title" id="architecture-title">OpenAQ extraction workflow</h2>
+<figure class="architecture-plate">
+<div class="plate-heading"><span>PIPELINE SCHEMATIC / DAILY AIRFLOW DAG</span></div>
+<ol class="architecture-flow">
+<li><span class="flow-number">01</span><h3>Locations</h3><p>Discover nearby stations</p><small>Nairobi / 25 km radius</small></li>
+<li><span class="flow-number">02</span><h3>Sensors</h3><p>Map tasks per location</p><small>Retain location IDs</small></li>
+<li><span class="flow-number">03</span><h3>Measurements</h3><p>Map tasks per sensor</p><small>Paginated OpenAQ requests</small></li>
+<li><span class="flow-number">04</span><h3>Prepare records</h3><p>Flatten task results</p><small>Preserve parent identifiers</small></li>
+<li><span class="flow-number">05</span><h3>Cassandra</h3><p>Store related records</p><small>Locations / sensors / readings</small></li>
+</ol>
+<p class="architecture-feed">ORCHESTRATION → Airflow coordinates discovery, mapped extraction, and the three Cassandra write tasks.</p>
+<figcaption>The implemented workflow is scheduled daily. It uses OpenAQ’s available observations; station coverage and measurement availability depend on the source.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="decisions-title" class="section">
+
+<h2 class="section-title" id="decisions-title">Pagination, task mapping, and storage</h2>
+<div class="features-grid case-decisions">
+<article class="feature-box"><h3 class="feature-title">Discover, then fan out</h3><p class="feature-desc">Dynamic task mapping expands sensor extraction over locations, then measurement extraction over the flattened sensor list. The task graph follows the source hierarchy.</p></article>
+<article class="feature-box"><h3 class="feature-title">Read beyond the first page</h3><p class="feature-desc">A shared request helper fetches paginated results, checks HTTP responses, and uses a request timeout. A short delay between pages moderates request frequency.</p></article>
+<article class="feature-box"><h3 class="feature-title">Keep time and location attached</h3><p class="feature-desc">Sensor and location identifiers are added during extraction. Measurement records retain parameter names, units, coordinates, and the source’s UTC and local time fields.</p></article>
+<article class="feature-box"><h3 class="feature-title">Model the sensor history</h3><p class="feature-desc">Measurements use sensor_id as the Cassandra partition key and datetime_from_utc as the clustering key. Records without the required start time are logged and skipped.</p></article>
+</div>
+</section>
+<section aria-labelledby="model-title" class="section">
+
+<h2 class="section-title" id="model-title">Cassandra tables and keys</h2>
+<div aria-labelledby="model-title" class="model-table-wrap" role="region" tabindex="0">
+<table class="model-table">
+<caption>Cassandra model / source context and observations</caption>
+<thead><tr><th scope="col">Table</th><th scope="col">Stored context</th><th scope="col">Primary key</th></tr></thead>
+<tbody>
+<tr><th scope="row">air_quality_locations</th><td data-label="Stored context">Location name, locality, country, coordinates, and monitoring metadata.</td><td data-label="Primary key">id</td></tr>
+<tr><th scope="row">air_quality_sensors</th><td data-label="Stored context">Parent location, parameter, units, and observation date bounds.</td><td data-label="Primary key">id</td></tr>
+<tr><th scope="row">air_quality_measurements</th><td data-label="Stored context">Sensor reading, parameter, units, location, and UTC/local observation period.</td><td data-label="Primary key">sensor_id + datetime_from_utc</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="outputs-title" class="section">
+
+<h2 class="section-title" id="outputs-title">Working with the stored observations</h2>
+<div class="case-output-grid">
+<ul class="output-list">
+<li><h3>Location context</h3><p>Inspect the monitoring locations and sensor metadata returned by OpenAQ.</p></li>
+<li><h3>Sensor history</h3><p>Retrieve stored observations for an individual sensor using its partition key.</p></li>
+<li><h3>Operational visibility</h3><p>Inspect extraction and loading tasks through Airflow, with task retries and Cassandra connection retries in the implementation.</p></li>
+</ul>
+<figure class="query-panel"><figcaption>EXAMPLE QUERY / ONE SENSOR’S OBSERVATIONS</figcaption><pre><code>SELECT sensor_id, datetime_from_utc,
        parameter_name, parameter_units, value
 FROM air_quality.air_quality_measurements
-WHERE sensor_id = &#x27;your-sensor-id&#x27;
+WHERE sensor_id = 'your-sensor-id'
 LIMIT 20;</code></pre></figure>
-            </div>
-            <p class="case-boundary">The stored observations provide a base for further analysis. Local execution requires an OpenAQ API key and an existing Cassandra keyspace, with services configured through the repository’s Docker Compose setup.</p>
-        </section>
-        <section class="section" aria-labelledby="source-title">
-            <p class="eyebrow">06 / SOURCE INDEX</p>
-            <h2 class="section-title" id="source-title">Inspect the implementation.</h2>
-            <div class="source-index">
-                <a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline/blob/main/dags/air_quality_to_cassandra2.py" target="_blank" rel="noopener noreferrer">Mapped extraction &amp; Cassandra writes <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline/blob/main/docker-compose.yml" target="_blank" rel="noopener noreferrer">Local service configuration <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline/blob/main/pyproject.toml" target="_blank" rel="noopener noreferrer">Python dependencies <span aria-hidden="true">↗</span></a>
-            </div>
-        </section>
-        <section class="cta-section" aria-labelledby="contact-title">
-            <h2 class="cta-title" id="contact-title">Make observations ready for analysis.</h2>
-            <p>Working with APIs, scheduled ingestion, or time-series data? Let’s talk about the path from collection to a useful dataset.</p>
-            <div class="cta-buttons"><a href="../index.html#contact" class="cta-btn cta-primary">Open a channel ↗</a><a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline" class="cta-btn cta-secondary" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
-        </section>
-        <section class="section" aria-labelledby="related-title">
-            <h2 class="section-title" id="related-title">More from the registry.</h2>
-            <div class="project-nav">
-                <a href="kenya-retail-market-intelligence.html" class="project-link"><h3>Kenya Retail Market Intelligence</h3><p>Retail events, market benchmarks, and inflation in one analytical platform.</p></a>
-                <a href="smarthealth.html" class="project-link"><h3>SmartHealth</h3><p>Health metrics and wellness trends through a Flutter dashboard.</p></a>
-                <a href="mindmate.html" class="project-link"><h3>MindMate</h3><p>Courses, tutor connections, and learning progress in one workspace.</p></a>
-            </div>
-        </section>
-    </main>
-    <footer class="footer"><div class="container"><span>© 2026 BRAESON NYAHERA</span><span>SYS_002 / END OF PROJECT RECORD</span><a href="../index.html#work">BACK TO REGISTRY ↑</a></div></footer>
-    <script src="../script.js" defer></script>
+</div>
+<p class="case-boundary">The stored observations provide a base for further analysis. Local execution requires an OpenAQ API key and an existing Cassandra keyspace, with services configured through the repository’s Docker Compose setup.</p>
+</section>
+<section aria-labelledby="source-title" class="section">
+
+<h2 class="section-title" id="source-title">Source files</h2>
+<div class="source-index">
+<a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline/blob/main/dags/air_quality_to_cassandra2.py" rel="noopener noreferrer" target="_blank">Mapped extraction &amp; Cassandra writes <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline/blob/main/docker-compose.yml" rel="noopener noreferrer" target="_blank">Local service configuration <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/braeson-nyahera/Nairobi-Air-Quality-Pipeline/blob/main/pyproject.toml" rel="noopener noreferrer" target="_blank">Python dependencies <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<p class="project-contact">Questions about this project? <a href="mailto:braebulimo@gmail.com">Email me.</a></p>
+<section aria-labelledby="related-title" class="section">
+<h2 class="section-title" id="related-title">Other projects</h2>
+<div class="project-nav">
+<a class="project-link" href="kenya-retail-market-intelligence.html"><h3>Kenya Retail Market Intelligence</h3><p>Retail events, market benchmarks, and inflation in one analytical platform.</p></a>
+<a class="project-link" href="smarthealth.html"><h3>SmartHealth</h3><p>Health metrics and wellness trends through a Flutter dashboard.</p></a>
+<a class="project-link" href="mindmate.html"><h3>MindMate</h3><p>Courses, tutor connections, and learning progress in one workspace.</p></a>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="container"><span>© 2026 BRAESON NYAHERA</span><a href="../index.html#work">ALL PROJECTS ↑</a></div></footer>
+<script defer="" src="../script.js"></script>
 </body>
 </html>

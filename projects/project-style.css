@@ -58,11 +58,6 @@
     transition: var(--transition);
 }
 
-.stat-item:hover {
-    border-color: var(--primary);
-    box-shadow: 0 4px 12px var(--border-glow);
-}
-
 .stat-label {
     color: var(--text-secondary);
     font-size: 0.8rem;
@@ -95,7 +90,7 @@
 }
 
 .section-title::before {
-    content: '//';
+    content: none;
     color: var(--primary);
     margin-right: 0.2rem;
 }
@@ -113,12 +108,6 @@
     padding: 2rem;
     border-radius: 0;
     transition: var(--transition);
-}
-
-.feature-box:hover {
-    background: var(--bg-card-hover);
-    border-color: var(--primary);
-    box-shadow: 0 4px 16px var(--border-glow);
 }
 
 .feature-icon {
@@ -153,11 +142,6 @@
     border-radius: 0;
     overflow: hidden;
     transition: var(--transition);
-}
-
-.screenshot-item:hover {
-    border-color: var(--primary);
-    box-shadow: 0 8px 24px var(--border-glow);
 }
 
 .screenshot-image {
@@ -195,11 +179,6 @@
     transition: var(--transition);
 }
 
-.tech-category:hover {
-    border-color: var(--primary);
-    box-shadow: 0 4px 12px var(--border-glow);
-}
-
 .tech-category h4 {
     font-family: var(--font-mono);
     font-size: 1rem;
@@ -235,11 +214,6 @@
     padding: 2rem;
     border-radius: 0;
     transition: var(--transition);
-}
-
-.challenge-card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 4px 12px var(--border-glow);
 }
 
 .challenge-title {
@@ -432,15 +406,15 @@
 
 /* Data engineering case studies: technical records in the field-station system. */
 .data-case .project-header { padding-bottom: 12px; border-bottom: 0; }
-.case-topline { display: flex; justify-content: space-between; gap: 20px; border-block: 1px solid var(--border); padding-block: 14px; margin-bottom: 32px; color: var(--text-secondary); font: 9px/1.7 var(--font-mono); letter-spacing: 1px; }
+.case-topline { display: flex; justify-content: space-between; gap: 20px; border-block: 1px solid var(--border); padding-block: 14px; margin-bottom: 32px; color: var(--text-secondary); font: 11px/1.7 var(--font-mono); letter-spacing: 1px; }
 .data-case .project-title { font-size: clamp(32px, 4.7vw, 62px); font-weight: 500; max-width: 1020px; line-height: 1.13; margin-bottom: 24px; }
 .data-case .project-subtitle { max-width: 760px; margin-bottom: 18px; }
-.case-scope { font: 9px/1.8 var(--font-mono); letter-spacing: .8px; color: var(--accent); }
+.case-scope { font: 11px/1.8 var(--font-mono); letter-spacing: .8px; color: var(--accent); }
 .case-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 24px; }
 .data-case .project-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); margin-top: 38px; }
 .data-case .stat-item { border: 0; border-right: 1px solid var(--border); text-align: left; padding: 20px; }
 .data-case .stat-item:last-child { border-right: 0; }
-.data-case .stat-label { font-size: 9px; }
+.data-case .stat-label { font-size: 11px; }
 .data-case .stat-value { font-size: 20px; font-weight: 400; }
 .case-overview { display: grid; grid-template-columns: 1fr 1.5fr; gap: 55px; align-items: start; }
 .case-prose { color: var(--text-secondary); font-size: 15px; line-height: 1.9; }
@@ -448,26 +422,26 @@
 .data-case .section-title { font-weight: 500; letter-spacing: -1px; line-height: 1.35; }
 .data-case .section-title::before { align-self: flex-start; }
 .architecture-plate { background: var(--paper); color: var(--ink); border-top: 3px solid var(--primary); padding: 25px; }
-.plate-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 9px/1.7 var(--font-mono); letter-spacing: .8px; padding-bottom: 18px; border-bottom: 1px solid var(--paper-border); }
+.plate-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 11px/1.7 var(--font-mono); letter-spacing: .8px; padding-bottom: 18px; border-bottom: 1px solid var(--paper-border); }
 .plate-heading > :last-child { font-size: 17px; }
 .architecture-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; list-style: none; padding-block: 30px; }
 .architecture-flow li { position: relative; border: 1px solid #8f987c; padding: 15px 12px; background: #747e5708; min-width: 0; }
 .architecture-flow li:not(:last-child)::after { content: '→'; position: absolute; right: -19px; top: calc(50% - 12px); font: 17px var(--font-mono); color: #5b6b46; }
-.flow-number { display: block; font: 9px var(--font-mono); color: var(--paper-muted); margin-bottom: 16px; }
+.flow-number { display: block; font: 11px var(--font-mono); color: var(--paper-muted); margin-bottom: 16px; }
 .architecture-flow h3 { font: 500 13px/1.5 var(--font-mono); margin-bottom: 10px; overflow-wrap: anywhere; }
 .architecture-flow p { font-size: 12px; color: var(--paper-muted); margin-bottom: 7px; }
-.architecture-flow small { display: block; font: 9px/1.6 var(--font-mono); color: #505d42; }
-.architecture-feed { padding: 14px 0; border-block: 1px dashed #9ca48b; font: 10px/1.8 var(--font-mono); color: #4c593f; }
+.architecture-flow small { display: block; font: 11px/1.6 var(--font-mono); color: #505d42; }
+.architecture-feed { padding: 14px 0; border-block: 1px dashed #9ca48b; font: 11px/1.8 var(--font-mono); color: #4c593f; }
 .architecture-plate figcaption { padding-top: 18px; font-size: 12px; line-height: 1.8; color: var(--paper-muted); max-width: 850px; }
 .case-decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
-.decision-ref { display: block; font: 9px var(--font-mono); letter-spacing: 1px; color: var(--primary); margin-bottom: 18px; }
+.decision-ref { display: block; font: 11px var(--font-mono); letter-spacing: 1px; color: var(--primary); margin-bottom: 18px; }
 .case-decisions .feature-title { font: 500 18px/1.4 var(--font-mono); margin-bottom: 13px; }
 .case-decisions .feature-desc { font-size: 14px; line-height: 1.85; }
 .model-table-wrap { overflow-x: auto; border: 1px solid var(--border); }
 .model-table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
-.model-table caption { text-align: left; padding: 15px 20px; background: var(--bg-card); color: var(--primary); font: 10px/1.6 var(--font-mono); }
+.model-table caption { text-align: left; padding: 15px 20px; background: var(--bg-card); color: var(--primary); font: 11px/1.6 var(--font-mono); }
 .model-table th, .model-table td { padding: 18px 20px; vertical-align: top; border-top: 1px solid var(--border); }
-.model-table thead th { font: 500 10px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .8px; }
+.model-table thead th { font: 500 11px/1.6 var(--font-mono); text-transform: uppercase; letter-spacing: .8px; }
 .model-table tbody th { font: 400 12px/1.7 var(--font-mono); color: var(--text-primary); overflow-wrap: anywhere; }
 .model-table tbody td { color: var(--text-secondary); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
 .case-output-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -476,7 +450,7 @@
 .output-list h3 { font: 500 15px/1.5 var(--font-mono); margin-bottom: 9px; }
 .output-list p { color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
 .query-panel { background: var(--darker); border: 1px solid var(--border); min-width: 0; }
-.query-panel figcaption { padding: 14px 18px; font: 9px/1.7 var(--font-mono); color: var(--text-secondary); border-bottom: 1px solid var(--border); }
+.query-panel figcaption { padding: 14px 18px; font: 11px/1.7 var(--font-mono); color: var(--text-secondary); border-bottom: 1px solid var(--border); }
 .query-panel pre { padding: 23px 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--accent); font: 11px/2 var(--font-mono); }
 .query-panel code { font: inherit; }
 .case-boundary { border-top: 1px solid var(--border); margin-top: 25px; padding-top: 20px; color: var(--text-secondary); font: 11px/1.9 var(--font-mono); }
@@ -497,31 +471,92 @@
     .case-output-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 640px) {
-    .case-topline { flex-direction: column; gap: 5px; font-size: 8px; margin-bottom: 25px; }
+    .case-topline { flex-direction: column; gap: 5px; font-size: 11px; margin-bottom: 25px; }
     .data-case .project-title { font-size: clamp(30px, 8.5vw, 45px); }
     .data-case .project-subtitle { font-size: 14px; }
-    .case-scope { font-size: 8px; }
+    .case-scope { font-size: 11px; }
     .data-case .project-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .data-case .stat-item { padding: 17px 14px; }
     .data-case .stat-item:nth-child(2) { border-right: 0; }
     .data-case .stat-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
     .data-case .stat-value { font-size: 17px; }
-    .data-case .stat-label { font-size: 8px; }
+    .data-case .stat-label { font-size: 11px; }
     .case-overview, .case-decisions { grid-template-columns: 1fr; gap: 25px; }
     .case-prose { font-size: 14px; }
     .architecture-plate { padding: 18px 14px; }
-    .plate-heading { font-size: 8px; }
+    .plate-heading { font-size: 11px; }
     .architecture-flow li { grid-template-columns: 23px 1fr; gap: 7px 11px; padding: 14px; }
     .architecture-flow p, .architecture-flow small { grid-column: 2; }
     .flow-number { grid-row: 1 / 4; align-self: start; margin-top: 4px; }
-    .architecture-feed { font-size: 9px; }
+    .architecture-feed { font-size: 11px; }
     .model-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .model-table, .model-table caption, .model-table tbody, .model-table tr, .model-table th, .model-table td { display: block; width: 100%; }
     .model-table tr { padding: 17px; border-top: 1px solid var(--border); }
     .model-table tbody th, .model-table tbody td { border: 0; padding: 0; }
     .model-table tbody td { margin-top: 13px; }
-    .model-table tbody td::before { content: attr(data-label); display: block; font: 500 9px/1.6 var(--font-mono); text-transform: uppercase; color: var(--primary); margin-bottom: 5px; }
-    .query-panel pre { font-size: 10px; padding: 20px 14px; }
+    .model-table tbody td::before { content: attr(data-label); display: block; font: 500 11px/1.6 var(--font-mono); text-transform: uppercase; color: var(--primary); margin-bottom: 5px; }
+    .query-panel pre { font-size: 11px; padding: 20px 14px; }
     .source-index a { font-size: 11px; }
-    .case-boundary { font-size: 10px; }
+    .case-boundary { font-size: 11px; }
+}
+
+/* Technical notes and real screenshots take precedence over repeated feature cards. */
+.project-header { border-bottom: 0; }
+.project-subtitle { max-width: 760px; font-size: 17px; line-height: 1.85; }
+.project-stats, .data-case .project-stats { display: flex; flex-wrap: wrap; gap: 20px 36px; border: 0; padding-block: 18px; border-block: 1px solid var(--border); }
+.stat-item, .data-case .stat-item { border: 0; padding: 0; background: transparent; text-align: left; }
+.data-case .stat-item:nth-child(-n+2), .data-case .stat-item:nth-child(2) { border: 0; }
+.stat-value, .data-case .stat-value { font-size: 18px; color: var(--text-primary); }
+.stat-label, .data-case .stat-label { font-size: 11px; }
+.features-grid, .case-decisions { display: block; margin-bottom: 0; }
+.feature-box { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 32px; background: transparent; border: 0; border-top: 1px solid var(--border); padding: 24px 0; }
+.feature-box:last-child { border-bottom: 1px solid var(--border); }
+.feature-title, .case-decisions .feature-title { font: 500 19px/1.5 var(--font-mono); margin: 0; }
+.feature-desc, .case-decisions .feature-desc { font-size: 16px; line-height: 1.85; }
+.screenshots-grid { gap: 28px; margin-bottom: 0; }
+.screenshot-item { border: 0; background: transparent; }
+.screenshot-image { height: auto; max-height: 520px; width: 100%; object-fit: contain; border: 0; background: var(--bg-card); }
+.screenshot-item a { display: block; }
+.screenshot-item a:hover { outline: 1px solid var(--primary); outline-offset: 4px; }
+.screenshot-label { text-align: left; padding: 16px 0 0; font-weight: 400; font-size: 13px; }
+.screenshot-label small { display: block; color: var(--text-secondary); font: 11px/1.7 var(--font-mono); margin-top: 6px; }
+.application-stack { border-top: 1px solid var(--border); }
+.application-stack > div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding-block: 20px; border-bottom: 1px solid var(--border); }
+.application-stack dt { font: 500 15px/1.7 var(--font-mono); }
+.application-stack dd { color: var(--text-secondary); font-size: 16px; }
+.project-contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-block: 1px solid var(--border); padding-block: 28px; margin-block: 24px 48px; font-size: 16px; }
+.project-contact a { color: var(--primary); text-decoration: underline; text-underline-offset: 5px; }
+.project-nav { display: block; margin-block: 0; border-top: 1px solid var(--border); }
+.project-link { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border: 0; border-bottom: 1px solid var(--border); padding: 24px 0; background: transparent; }
+.project-link h3, .project-link h4 { margin: 0; font-size: 16px; line-height: 1.6; }
+.project-link p { font-size: 14px; }
+.project-link:hover { background: transparent; box-shadow: none; }
+.project-link:hover h3, .project-link:hover h4 { text-decoration: underline; text-underline-offset: 5px; }
+.output-list li { border-left: 0; padding-left: 0; }
+.output-list h3 { font-size: 17px; }
+.output-list p { font-size: 16px; }
+.query-panel pre { font-size: 13px; }
+.case-prose { font-size: 16px; }
+.case-topline { font-size: 11px; letter-spacing: .5px; }
+.case-scope { font-size: 11px; }
+.plate-heading { font-size: 11px; }
+.architecture-flow h3 { font-size: 15px; }
+.architecture-flow p { font-size: 14px; }
+.architecture-flow small { font-size: 11px; }
+.architecture-feed { font-size: 12px; }
+.architecture-plate figcaption { font-size: 14px; }
+.model-table tbody th { font-size: 13px; }
+.model-table tbody td { font-size: 15px; }
+.case-boundary { font: 14px/1.85 var(--font-body); }
+@media (max-width: 640px) {
+    .project-subtitle, .data-case .project-subtitle { font-size: 16px; }
+    .feature-box { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+    .screenshots-grid { grid-template-columns: 1fr; }
+    .screenshot-image { max-height: 560px; }
+    .application-stack > div { grid-template-columns: 1fr; gap: 8px; }
+    .project-link { grid-template-columns: 1fr; gap: 10px; }
+    .case-topline, .case-scope, .plate-heading { font-size: 11px; }
+    .architecture-feed { font-size: 11px; }
+    .query-panel pre { font-size: 12px; }
+    .case-boundary { font-size: 14px; }
 }

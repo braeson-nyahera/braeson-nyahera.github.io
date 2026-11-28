@@ -168,7 +168,7 @@ contactForm?.addEventListener('submit', async event => {
     }
     const submit = contactForm.querySelector('[type="submit"]');
     submit.disabled = true;
-    submit.textContent = 'Transmitting…';
+    submit.textContent = 'Sending…';
     formStatus.textContent = '';
     try {
         if (typeof emailjs === 'undefined') throw new Error('Email service unavailable');
@@ -177,7 +177,7 @@ contactForm?.addEventListener('submit', async event => {
             message, reply_to: email
         });
         if (result.status !== 200) throw new Error('Delivery not confirmed');
-        formStatus.textContent = 'Transmission received. Thanks — I’ll get back to you soon.';
+        formStatus.textContent = 'Thanks for your message. I’ll get back to you soon.';
         formStatus.className = 'form-status success';
         contactForm.reset();
     } catch {
@@ -185,7 +185,7 @@ contactForm?.addEventListener('submit', async event => {
         formStatus.className = 'form-status error';
     } finally {
         submit.disabled = false;
-        submit.textContent = 'Transmit message ↗';
+        submit.textContent = 'Send message';
     }
 });
 
