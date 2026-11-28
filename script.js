@@ -1,421 +1,249 @@
-// ===== SMOOTH SCROLL & NAVIGATION =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-            if (navMenu.classList.contains('active')) {
-                navMenu.classList.remove('active');
-                hamburger.classList.remove('active');
-            }
-        }
-    });
+'use strict';
+
+// The document remains readable and navigable if JavaScript is unavailable.
+document.documentElement.classList.add('js');
+const menuButton = document.querySelector('.hamburger');
+const navigation = document.querySelector('.nav-menu');
+
+function closeMenu(returnFocus = false) {
+    if (!menuButton || !navigation) return;
+    navigation.classList.remove('active');
+    menuButton.setAttribute('aria-expanded', 'false');
+    if (returnFocus) menuButton.focus();
+}
+menuButton?.addEventListener('click', () => {
+    const expanded = menuButton.getAttribute('aria-expanded') !== 'true';
+    menuButton.setAttribute('aria-expanded', String(expanded));
+    navigation?.classList.toggle('active', expanded);
 });
-
-// ===== NAVBAR SCROLL EFFECT =====
-const navbar = document.querySelector('.navbar');
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-
-window.addEventListener('scroll', () => {
-    if (navbar) {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') closeMenu(true);
+});
+document.addEventListener('click', event => {
+    if (!event.target.closest('.navbar')) closeMenu();
+});
+navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    closeMenu();
+    const hash = link.getAttribute('href');
+    if (hash.startsWith('#')) {
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
         }
     }
+}));
+
+// Default to the instrument display; remember the visitor's explicit preference.
+const themeButton = document.querySelector('.theme-toggle');
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const label = theme === 'dark' ? 'Switch to paper theme' : 'Switch to dark instrument theme';
+    themeButton?.setAttribute('aria-label', label);
+    themeButton?.setAttribute('title', label);
+}
+let savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { /* Storage may be disabled. */ }
+applyTheme(savedTheme);
+themeButton?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem('theme', theme); } catch { /* Theme still works for this page. */ }
 });
 
-// ===== HAMBURGER MENU =====
-if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
+if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const active = link.getAttribute('href') === `#${entry.target.id}`;
+                link.classList.toggle('active', active);
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-15% 0px -50% 0px', threshold: 0 });
+    document.querySelectorAll('main > section[id]').forEach(section => sectionObserver.observe(section));
 }
 
-// ===== THEME TOGGLE =====
-const themeToggle = document.querySelector('.theme-toggle');
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+// A deterministic local ETL demonstration. These are sample records, not telemetry.
+const SAMPLE_ORDERS = [
+    { id: 'A001', day: '2026-01-01', city: ' nairobi ', amount: 1200 },
+    { id: 'A002', day: '2026-01-01', city: 'MOMBASA', amount: 850 },
+    { id: 'A003', day: '2026-01-01', city: 'Nairobi', amount: -200 },
+    { id: 'A002', day: '2026-01-01', city: 'MOMBASA', amount: 850 },
+    { id: 'A004', day: '2026-01-01', city: 'Nairobi', amount: 600 },
+    { id: 'A005', day: '2026-01-01', city: 'nairobi', amount: 350 }
+];
+const runButton = document.getElementById('run-pipeline');
+const pipelineLog = document.getElementById('pipeline-log');
+const runState = document.getElementById('run-state');
+const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+const padCount = count => String(count).padStart(2, '0');
 
-document.documentElement.setAttribute('data-theme', savedTheme);
+function setStage(name, state) {
+    const node = document.querySelector(`[data-stage="${name}"]`);
+    if (!node) return;
+    node.dataset.state = state;
+    node.querySelector('.node-state').textContent = state === 'done' ? 'DONE' : state === 'running' ? 'RUN' : 'WAIT';
+}
+async function runPipeline() {
+    if (!runButton || runButton.disabled) return;
+    runButton.disabled = true;
+    runButton.textContent = 'Processing…';
+    runState.textContent = 'EXECUTING';
+    document.querySelectorAll('[data-stage]').forEach(node => setStage(node.dataset.stage, 'waiting'));
+    document.getElementById('output-count').textContent = '—';
+    document.getElementById('quality-count').textContent = '—';
+    const stepDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650;
+    try {
+        setStage('ingest', 'running');
+        const rows = SAMPLE_ORDERS.map(row => ({ ...row }));
+        document.getElementById('input-count').textContent = padCount(rows.length);
+        pipelineLog.textContent = `> INGEST: ${rows.length} sample orders loaded from local memory.`;
+        await pause(stepDelay);
+        setStage('ingest', 'done');
 
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-    });
+        setStage('validate', 'running');
+        const valid = rows.filter(row => typeof row.id === 'string' && row.id.length > 0 &&
+            /^\d{4}-\d{2}-\d{2}$/.test(row.day) && typeof row.city === 'string' &&
+            row.city.trim().length > 0 && Number.isFinite(row.amount) && row.amount >= 0);
+        const rejected = rows.length - valid.length;
+        document.getElementById('quality-count').textContent = `${Math.round(valid.length / rows.length * 100)}%`;
+        pipelineLog.textContent = `> VALIDATE: ${valid.length}/${rows.length} pass. ${rejected} negative-amount record rejected.`;
+        await pause(stepDelay);
+        setStage('validate', 'done');
+
+        setStage('transform', 'running');
+        const normalized = valid.map(row => ({ ...row, city: row.city.trim().toLowerCase() }));
+        const unique = [...new Map(normalized.map(row => [row.id, row])).values()];
+        const duplicates = valid.length - unique.length;
+        pipelineLog.textContent = `> TRANSFORM: Cities normalized. ${duplicates} duplicate removed; ${unique.length} unique orders.`;
+        await pause(stepDelay);
+        setStage('transform', 'done');
+
+        setStage('aggregate', 'running');
+        const dailyTotals = unique.reduce((totals, row) => {
+            totals[row.day] = (totals[row.day] || 0) + row.amount;
+            return totals;
+        }, {});
+        const total = Object.values(dailyTotals).reduce((sum, amount) => sum + amount, 0);
+        await pause(stepDelay);
+        document.getElementById('output-count').textContent = padCount(Object.keys(dailyTotals).length);
+        setStage('aggregate', 'done');
+        pipelineLog.textContent = `> COMPLETE: ${unique.length} orders → ${Object.keys(dailyTotals).length} daily summary. KES ${total.toLocaleString('en-KE')}. ${rejected} rejected / ${duplicates} duplicate.`;
+        runState.textContent = 'RUN COMPLETE';
+    } catch {
+        pipelineLog.textContent = '> Execution interrupted. Try running the sample again.';
+        runState.textContent = 'RETRY AVAILABLE';
+    } finally {
+        runButton.disabled = false;
+        runButton.textContent = 'Run again ↻';
+    }
+}
+if (runButton) {
+    runButton.disabled = false;
+    runButton.addEventListener('click', runPipeline);
 }
 
-// ===== FORM HANDLING =====
+// Keep the existing EmailJS delivery configuration and report the actual outcome.
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
-
-// Initialize EmailJS with public key
-// Get public key from: https://dashboard.emailjs.com/admin/account
 const EMAILJS_PUBLIC_KEY = '_r6kMjdcTQJDBGamg';
-const EMAILJS_SERVICE_ID = 'service_7ukeyx1'; 
+const EMAILJS_SERVICE_ID = 'service_7ukeyx1';
 const EMAILJS_TEMPLATE_ID = 'template_wfwocuw';
+if (typeof emailjs !== 'undefined') emailjs.init(EMAILJS_PUBLIC_KEY);
 
-if (typeof emailjs !== 'undefined') {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-}
-
-if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            message: document.getElementById('message').value
-        };
-
-        // Validate email
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(formData.email)) {
-            showFormStatus('Please enter a valid email address.', 'error');
-            return;
-        }
-
-        // Disable submit button during submission
-        const submitBtn = contactForm.querySelector('.btn-submit');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-
-        try {
-            // Send email using EmailJS
-            const response = await emailjs.send(
-                EMAILJS_SERVICE_ID,
-                EMAILJS_TEMPLATE_ID,
-                {
-                    to_email: 'braebulimo@gmail.com',
-                    from_name: formData.name,
-                    from_email: formData.email,
-                    message: formData.message,
-                    reply_to: formData.email
-                }
-            );
-
-            if (response.status === 200) {
-                showFormStatus('✓ Message sent successfully! I\'ll get back to you soon.', 'success');
-                contactForm.reset();
-            }
-        } catch (error) {
-            console.error('EmailJS error:', error);
-            showFormStatus('✗ Error sending message. Please try again or contact me directly.', 'error');
-        } finally {
-            // Re-enable submit button
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
-        }
-    });
-}
-
-function showFormStatus(message, type) {
-    formStatus.textContent = message;
-    formStatus.className = `form-status ${type}`;
-    
-    if (type === 'success') {
-        setTimeout(() => {
-            formStatus.className = 'form-status';
-        }, 5000);
+contactForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    const data = new FormData(contactForm);
+    const name = String(data.get('name')).trim();
+    const email = String(data.get('email')).trim();
+    const message = String(data.get('message')).trim();
+    if (!name || !message) {
+        formStatus.textContent = 'Please enter your name and a message.';
+        formStatus.className = 'form-status error';
+        return;
     }
-}
-
-// ===== SCROLL ANIMATIONS =====
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe all sections
-document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'all 0.6s ease-out';
-    observer.observe(section);
-});
-
-// ===== PARALLAX EFFECT =====
-const animatedBg = document.querySelector('.animated-bg');
-
-window.addEventListener('scroll', () => {
-    if (animatedBg) {
-        const scrolled = window.scrollY * 0.5;
-        animatedBg.style.transform = `translateY(${scrolled}px)`;
-    }
-});
-
-// ===== ACTIVE NAV LINK INDICATOR =====
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section[id]');
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// ===== CONSOLE BRAND MESSAGE =====
-console.log(
-    '%c🚀 Thanks for visiting my portfolio!',
-    'font-size: 20px; font-weight: bold; color: #00d9ff;'
-);
-console.log(
-    '%cBuilt with React, Node.js, and a lot of coffee ☕',
-    'font-size: 14px; color: #8338ec;'
-);
-
-// ===== LAZY LOAD IMAGES =====
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                imageObserver.unobserve(img);
-            }
+    const submit = contactForm.querySelector('[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = 'Transmitting…';
+    formStatus.textContent = '';
+    try {
+        if (typeof emailjs === 'undefined') throw new Error('Email service unavailable');
+        const result = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: 'braebulimo@gmail.com', from_name: name, from_email: email,
+            message, reply_to: email
         });
-    });
+        if (result.status !== 200) throw new Error('Delivery not confirmed');
+        formStatus.textContent = 'Transmission received. Thanks — I’ll get back to you soon.';
+        formStatus.className = 'form-status success';
+        contactForm.reset();
+    } catch {
+        formStatus.textContent = 'Message could not be sent. Try again, or email braebulimo@gmail.com directly.';
+        formStatus.className = 'form-status error';
+    } finally {
+        submit.disabled = false;
+        submit.textContent = 'Transmit message ↗';
+    }
+});
 
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
+// External feed content is untrusted. Use text nodes and allow only Medium HTTPS links.
+function mediumArticleURL(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' && (url.hostname === 'medium.com' || url.hostname.endsWith('.medium.com')) ? url.href : null;
+    } catch { return null; }
 }
-
-// ===== PAGE LOAD ANIMATION =====
-document.addEventListener('DOMContentLoaded', () => {
-    // Animate hero content
-    document.querySelectorAll('.hero-label, .hero-title, .hero-desc, .hero-actions').forEach((el, index) => {
-        el.style.opacity = '0';
-        el.style.animation = `fadeInUp 0.6s ease-out ${0.1 * (index + 1)}s forwards`;
-    });
-
-    // Add fade-in-up animation
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    `;
-    document.head.appendChild(style);
-});
-
-// ===== PERFORMANCE MONITORING =====
-window.addEventListener('load', () => {
-    if (window.performance && window.performance.timing) {
-        const timing = window.performance.timing;
-        const loadTime = timing.loadEventEnd - timing.navigationStart;
-        console.log(`%c⚡ Page loaded in ${loadTime}ms`, 'color: #00d9ff;');
+function makeArticle(article) {
+    const url = mediumArticleURL(article.link);
+    if (!url || typeof article.title !== 'string') return null;
+    const row = document.createElement('article');
+    row.className = 'article-card';
+    const date = document.createElement('div');
+    date.className = 'article-meta';
+    const parsedDate = new Date(String(article.pubDate || '').replace(' ', 'T'));
+    date.textContent = Number.isNaN(parsedDate.getTime()) ? 'MEDIUM / NOTE' : parsedDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const body = document.createElement('div');
+    const heading = document.createElement('h3');
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = article.title;
+    heading.append(link);
+    body.append(heading);
+    // Parse in an inert document; never insert feed markup into the live page.
+    const parsed = new DOMParser().parseFromString(String(article.description || ''), 'text/html');
+    parsed.querySelectorAll('script, style, figcaption').forEach(node => node.remove());
+    const excerpt = (parsed.body.textContent || '').replace(/\s+/g, ' ').trim();
+    if (excerpt) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = excerpt.length > 170 ? `${excerpt.slice(0, 170)}…` : excerpt;
+        body.append(paragraph);
     }
-});
-
-// ===== PREVENT LAYOUT SHIFT =====
-document.addEventListener('scroll', () => {
-    // Optimize scroll performance
-    requestAnimationFrame(() => {
-        // Smooth animations and transitions
-    });
-}, { passive: true });
-
-// ===== ACCESSIBILITY ENHANCEMENTS =====
-// Keyboard navigation
-document.addEventListener('keydown', (e) => {
-    // ESC to close mobile menu
-    if (e.key === 'Escape' && hamburger.classList.contains('active')) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    }
-});
-
-// Announce route changes to screen readers
-function announceNavigation(target) {
-    const announcement = document.createElement('div');
-    announcement.setAttribute('role', 'status');
-    announcement.setAttribute('aria-live', 'polite');
-    announcement.className = 'sr-only';
-    announcement.textContent = `Navigating to ${target}`;
-    document.body.appendChild(announcement);
-    setTimeout(() => announcement.remove(), 1000);
+    const read = link.cloneNode(false);
+    read.className = 'article-read-more';
+    read.textContent = 'Read note ↗';
+    read.setAttribute('aria-label', `Read ${article.title} on Medium`);
+    row.append(date, body, read);
+    return row;
 }
-
-// ===== FETCH MEDIUM ARTICLES =====
-const MEDIUM_USERNAME = 'braebulimo';
-const RSS_FEED_URL = `https://medium.com/feed/@${MEDIUM_USERNAME}`;
-const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_FEED_URL)}`;
-
-// Fallback articles to show if the RSS parser fails or is offline
-const FALLBACK_ARTICLES = [
-    {
-        title: "Building Scalable Data Pipelines with Apache Spark and PostgreSQL",
-        pubDate: "2026-05-15 10:00:00",
-        link: "https://medium.com/@braebulimo",
-        guid: "fallback-1",
-        description: "A comprehensive guide on deploying scalable python ETL pipelines, optimizing postgresql database queries for large-scale analytics, handling data ingestion, and managing concurrent connections.",
-        categories: ["Spark", "PostgreSQL", "ETL", "Data Engineering"],
-        thumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60"
-    },
-    {
-        title: "Machine Learning Pipelines: Best Practices and Feature Ingestion",
-        pubDate: "2026-03-22 14:30:00",
-        link: "https://medium.com/@braebulimo",
-        guid: "fallback-2",
-        description: "Explore the structural implementation of ML workflow principles. Master the separation of raw data ingestion, feature engineering, and model inference layers along with experiment tracking via MLflow.",
-        categories: ["Machine Learning", "MLflow", "Data Science", "Python"],
-        thumbnail: "https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=600&auto=format&fit=crop&q=60"
-    },
-    {
-        title: "Implementing Automated Data Workflows with Airflow and Docker",
-        pubDate: "2026-01-10 09:15:00",
-        link: "https://medium.com/@braebulimo",
-        guid: "fallback-3",
-        description: "Learn how to build, test, containerize, and schedule data workflows automatically using Apache Airflow workflow DAG configurations and multi-stage Docker containers.",
-        categories: ["Airflow", "Docker", "DevOps", "Data Engineering"],
-        thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60"
-    }
-];
-
 async function loadMediumArticles() {
     const container = document.getElementById('medium-articles-container');
     if (!container) return;
-
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
     try {
-        const response = await fetch(API_URL);
+        const feed = encodeURIComponent('https://medium.com/feed/@braebulimo');
+        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${feed}`, { signal: controller.signal });
+        if (!response.ok) return;
         const data = await response.json();
-
-        if (data.status === 'ok' && data.items && data.items.length > 0) {
-            // Render articles from RSS
-            renderArticles(data.items.slice(0, 3), container);
-        } else {
-            console.warn('Medium RSS API returned non-ok status, loading fallback articles.');
-            renderArticles(FALLBACK_ARTICLES, container, true);
-        }
-    } catch (error) {
-        console.error('Error fetching Medium articles:', error);
-        renderArticles(FALLBACK_ARTICLES, container, true);
-    }
+        if (data.status !== 'ok' || !Array.isArray(data.items)) return;
+        const articles = data.items.map(makeArticle).filter(Boolean).slice(0, 3);
+        if (articles.length) container.replaceChildren(...articles);
+    } catch { /* The permanent Medium profile link is the honest offline fallback. */ }
+    finally { clearTimeout(timeout); }
 }
-
-function renderArticles(articles, container, isFallback = false) {
-    container.innerHTML = ''; // Clear loader
-
-    articles.forEach(article => {
-        // Parse date
-        let formattedDate = 'Recent';
-        if (article.pubDate) {
-            const dateObj = new Date(article.pubDate.replace(/-/g, "/")); // Fix Safari date parsing
-            if (!isNaN(dateObj.getTime())) {
-                formattedDate = dateObj.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric'
-                });
-            }
-        }
-
-        // Clean description/excerpt (strip HTML tags)
-        let excerpt = '';
-        if (article.description) {
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = article.description;
-            // Remove figure captions if any
-            const captions = tempDiv.querySelectorAll('figcaption');
-            captions.forEach(c => c.remove());
-            excerpt = tempDiv.textContent || tempDiv.innerText || '';
-            excerpt = excerpt.trim().substring(0, 140) + '...';
-        } else {
-            excerpt = 'Read the full article on Medium to learn more about this technology...';
-        }
-
-        // Get standard tags
-        const tags = article.categories && article.categories.length > 0 
-            ? article.categories.slice(0, 3) 
-            : ['Tech', 'Coding', 'Blogging'];
-
-        // Get thumbnail from article or parse first img from description
-        let thumbnail = article.thumbnail;
-        if (!thumbnail && article.description) {
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = article.description;
-            const imgs = tempDiv.querySelectorAll('img');
-            for (let img of imgs) {
-                const src = img.getAttribute('src');
-                // Skip Medium's tracking pixel (1x1 stat pixel)
-                if (src && !src.includes('stat?event') && !src.includes('medium.com/_/stat')) {
-                    thumbnail = src;
-                    break;
-                }
-            }
-        }
-
-        // Get thumbnail or placeholder
-        const imgHtml = thumbnail 
-            ? `<img src="${thumbnail}" alt="${article.title}" class="article-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
-            : '';
-        const fallbackImgHtml = `<div class="article-img-fallback" ${thumbnail ? 'style="display:none;"' : ''}>⌨</div>`;
-
-        const card = document.createElement('article');
-        card.className = 'article-card';
-        card.innerHTML = `
-            <div class="article-img-wrapper">
-                ${imgHtml}
-                ${fallbackImgHtml}
-            </div>
-            <div class="article-body">
-                <div class="article-meta">
-                    <span>${formattedDate}</span>
-                    <span>•</span>
-                    <span>Medium</span>
-                    ${isFallback ? '<span style="color:var(--accent); font-size: 0.7rem;">[Pinned]</span>' : ''}
-                </div>
-                <h3 class="article-title">
-                    <a href="${article.link}" target="_blank" rel="noopener">${article.title}</a>
-                </h3>
-                <p class="article-excerpt">${excerpt}</p>
-                <div class="article-tags">
-                    ${tags.map(tag => `<span>#${tag.toLowerCase()}</span>`).join('')}
-                </div>
-                <div class="article-footer">
-                    <a href="${article.link}" target="_blank" rel="noopener" class="article-read-more">Read Article</a>
-                </div>
-            </div>
-        `;
-        container.appendChild(card);
-    });
-}
-
-// Call on load
-document.addEventListener('DOMContentLoaded', loadMediumArticles);
-
+loadMediumArticles();
