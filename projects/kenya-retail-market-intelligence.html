@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A local Kenyan retail data platform combining Kafka, PySpark, Airflow, and PostgreSQL with commodity prices, CPI data, and simulated point-of-sale transactions.">
+    <meta name="author" content="Braeson Nyahera">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://braeson-nyahera.github.io/projects/kenya-retail-market-intelligence.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://braeson-nyahera.github.io/projects/kenya-retail-market-intelligence.html">
+    <meta property="og:title" content="Kenya Retail Market Intelligence | Braeson Nyahera">
+    <meta property="og:description" content="A local Kenyan retail data platform combining Kafka, PySpark, Airflow, and PostgreSQL with commodity prices, CPI data, and simulated point-of-sale transactions.">
+    <meta property="og:site_name" content="Braeson Nyahera">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Kenya Retail Market Intelligence | Braeson Nyahera">
+    <meta name="twitter:description" content="A local Kenyan retail data platform combining Kafka, PySpark, Airflow, and PostgreSQL with commodity prices, CPI data, and simulated point-of-sale transactions.">
+    <title>Kenya Retail Market Intelligence | Braeson Nyahera</title>
+    <script type="application/ld+json">
+{
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Kenya Retail Market Intelligence",
+        "url": "https://braeson-nyahera.github.io/projects/kenya-retail-market-intelligence.html",
+        "author": {
+                "@type": "Person",
+                "name": "Braeson Nyahera"
+        },
+        "description": "A local Kenyan retail data platform combining Kafka, PySpark, Airflow, and PostgreSQL with commodity prices, CPI data, and simulated point-of-sale transactions.",
+        "codeRepository": "https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data",
+        "programmingLanguage": "Python"
+}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e5b567'/%3E%3Ctext x='22' y='72' font-family='monospace' font-size='65' fill='%23171b18'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="project-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="project-page data-case">
+    <a class="skip-link" href="#project-main">Skip to project</a>
+    <header class="navbar">
+        <nav class="nav-container" aria-label="Main navigation">
+            <a href="../index.html" class="nav-brand" aria-label="Braeson Nyahera home">
+                <span class="brand-logo" aria-hidden="true">BN<span>↳</span></span>
+                <span class="brand-text">BRAESON NYAHERA<small>DATA SYSTEMS ENGINEERING</small></span>
+            </a>
+            <button class="hamburger" aria-expanded="false" aria-controls="nav-menu" type="button">MENU <span aria-hidden="true">+</span></button>
+            <div class="nav-menu" id="nav-menu">
+                <a href="../index.html#work" class="nav-link">01 / Work</a>
+                <a href="../index.html#about" class="nav-link">02 / Operator</a>
+                <a href="../index.html#skills" class="nav-link">03 / Stack</a>
+                <a href="../index.html#articles" class="nav-link">04 / Notes</a>
+                <a href="../index.html#contact" class="nav-link">05 / Contact</a>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="Switch to paper theme">◐ <span>DISPLAY</span></button>
+        </nav>
+    </header>
+    <main class="project-container" id="project-main" tabindex="-1">
+        <a href="../index.html#work" class="back-link">← Back to system registry</a>
+        <section class="project-header" aria-labelledby="project-title">
+            <div class="case-topline"><span>SYS_001 / RETAIL / DATA PLATFORM</span><span>PROJECT RECORD / 2026</span></div>
+            <h1 class="project-title" id="project-title">Kenya Retail Market Intelligence<span class="title-period">.</span></h1>
+            <p class="project-subtitle">Receipts tell one part of the story. Market prices and inflation tell the rest. This platform brings them together, moving retail data from raw events to a dimensional warehouse built for analysis.</p>
+            <p class="case-scope">LOCAL DATA PLATFORM · PUBLIC MARKET DATA + SYNTHETIC POS</p>
+            <div class="case-actions"><a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data" class="btn-primary" target="_blank" rel="noopener noreferrer">Inspect the source <span aria-hidden="true">↗</span></a><a href="#architecture" class="btn-secondary">Trace the pipeline <span aria-hidden="true">↓</span></a></div>
+            <dl class="project-stats">
+                <div class="stat-item"><dt class="stat-label">Processing</dt><dd class="stat-value">PySpark</dd></div>
+                <div class="stat-item"><dt class="stat-label">Orchestration</dt><dd class="stat-value">Airflow</dd></div>
+                <div class="stat-item"><dt class="stat-label">Event transport</dt><dd class="stat-value">Kafka</dd></div>
+                <div class="stat-item"><dt class="stat-label">Warehouse</dt><dd class="stat-value">PostgreSQL</dd></div>
+            </dl>
+        </section>
+        <section class="section case-overview" aria-labelledby="overview-title">
+            <div><p class="eyebrow">01 / THE ENGINEERING BRIEF</p><h2 id="overview-title">The problem.<br>The approach.</h2></div>
+            <div class="case-prose"><p>A sales total alone cannot explain whether a store is selling more, prices are rising, or inflation is eroding the value of its revenue. Answering those questions means bringing transaction detail, market benchmarks, and CPI data into the same analytical model.</p><p>The project combines KAMIS commodity-market prices and KNBS Consumer Price Index data with synthetic retail reference data and POS transactions. Bronze, Silver, and Gold layers separate collection, cleaning, and analysis, while PostgreSQL exposes the final dimensions, facts, and marts.</p></div>
+        </section>
+        <section class="section" id="architecture" aria-labelledby="architecture-title">
+            <p class="eyebrow">02 / SYSTEM ARCHITECTURE</p>
+            <h2 class="section-title" id="architecture-title">From a receipt to an analytical record.</h2>
+            <figure class="architecture-plate">
+                <div class="plate-heading"><span>PIPELINE SCHEMATIC / RETAIL DATA FLOW</span><span aria-hidden="true">⊕</span></div>
+                <ol class="architecture-flow">
+                    <li><span class="flow-number">01</span><h3>POS simulator</h3><p>Synthetic receipts</p><small>Python producer</small></li>
+                    <li><span class="flow-number">02</span><h3>Kafka → Bronze</h3><p>Validate and persist</p><small>JSONL / rejected-event topic</small></li>
+                    <li><span class="flow-number">03</span><h3>Silver</h3><p>Clean and enrich</p><small>PySpark / Parquet</small></li>
+                    <li><span class="flow-number">04</span><h3>Gold</h3><p>Build analytical marts</p><small>Sales / prices / trends</small></li>
+                    <li><span class="flow-number">05</span><h3>Warehouse</h3><p>Serve business queries</p><small>PostgreSQL / SQL views</small></li>
+                </ol>
+                <p class="architecture-feed">BATCH INPUT → KAMIS market prices + KNBS CPI + retail reference data join the Silver transformations.</p>
+                <figcaption>Airflow schedules collection, POS simulation, and Silver cleaning with validation. Gold construction and warehouse loading also have separate command-line entry points.</figcaption>
+            </figure>
+        </section>
+        <section class="section" aria-labelledby="decisions-title">
+            <p class="eyebrow">03 / IMPLEMENTATION NOTES</p>
+            <h2 class="section-title" id="decisions-title">Decisions inside the system.</h2>
+            <div class="features-grid case-decisions">
+                <article class="feature-box"><span class="decision-ref">DECISION / 01</span><h3 class="feature-title">Keep the raw trail</h3><p class="feature-desc">The Kafka consumer writes receipt batches to Bronze JSONL files, preserving partition, offset, and ingestion-time metadata. Invalid events are routed to a separate dead-letter topic.</p></article>
+                <article class="feature-box"><span class="decision-ref">DECISION / 02</span><h3 class="feature-title">Clean at the transaction grain</h3><p class="feature-desc">Spark explodes receipt line items and deduplicates on transaction ID plus line number. Quantity and price checks filter invalid records before the cleaned data is written.</p></article>
+                <article class="feature-box"><span class="decision-ref">DECISION / 03</span><h3 class="feature-title">Give revenue a reference point</h3><p class="feature-desc">Sales are enriched with CPI deflators so nominal and inflation-adjusted amounts can be compared. Commodity mappings connect the retail data to market-price benchmarks.</p></article>
+                <article class="feature-box"><span class="decision-ref">DECISION / 04</span><h3 class="feature-title">Make quality failures visible</h3><p class="feature-desc">Silver checks cover expected columns, missing values, and field formats. Results are saved as JSON reports, and failing checks raise an Airflow task error with retries configured.</p></article>
+            </div>
+        </section>
+        <section class="section" aria-labelledby="model-title">
+            <p class="eyebrow">04 / DATA MODEL</p>
+            <h2 class="section-title" id="model-title">Structure that carries context.</h2>
+            <div class="model-table-wrap" role="region" aria-labelledby="model-title" tabindex="0">
+                <table class="model-table">
+                    <caption>Warehouse model / transaction-line grain</caption>
+                    <thead><tr><th scope="col">Record</th><th scope="col">Purpose</th><th scope="col">Key or relationship</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">fact_sales</th><td data-label="Purpose">Quantity, unit price, nominal revenue, and real revenue.</td><td data-label="Key or relationship">transaction_id + line_number</td></tr>
+                        <tr><th scope="row">dim_date / dim_store / dim_product</th><td data-label="Purpose">Calendar, geography, and product context for sales.</td><td data-label="Key or relationship">Referenced by the sales fact table</td></tr>
+                        <tr><th scope="row">dim_supplier / dim_cpi</th><td data-label="Purpose">Supplier attribution and monthly inflation context.</td><td data-label="Key or relationship">supplier_id / year_month</td></tr>
+                        <tr><th scope="row">Analytical marts</th><td data-label="Purpose">Daily store sales, commodity price comparisons, and monthly category trends.</td><td data-label="Key or relationship">Store/date, commodity/county/month, category/month</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="section" aria-labelledby="outputs-title">
+            <p class="eyebrow">05 / ANALYTICAL OUTPUT</p>
+            <h2 class="section-title" id="outputs-title">Questions the warehouse can answer.</h2>
+            <div class="case-output-grid">
+                <ul class="output-list">
+                    <li><h3>Revenue in context</h3><p>Compare nominal and inflation-adjusted revenue across counties.</p></li>
+                    <li><h3>Price differences</h3><p>Compare simulated supermarket prices with KAMIS commodity-market benchmarks.</p></li>
+                    <li><h3>Retail performance</h3><p>Explore store and basket rankings, category trends, and supplier revenue concentration.</p></li>
+                </ul>
+                <figure class="query-panel"><figcaption>EXAMPLE QUERY / DAILY REVENUE</figcaption><pre><code>SELECT date_key,
+       SUM(total_amount_kes) AS nominal_revenue,
+       SUM(real_amount_kes) AS real_revenue
+FROM fact_sales
+GROUP BY date_key
+ORDER BY date_key;</code></pre></figure>
+            </div>
+            <p class="case-boundary">The POS transactions and retail reference records are generated for this local project. The analytical outputs demonstrate the workflow; they are not measured results from an operating retailer.</p>
+        </section>
+        <section class="section" aria-labelledby="source-title">
+            <p class="eyebrow">06 / SOURCE INDEX</p>
+            <h2 class="section-title" id="source-title">Inspect the implementation.</h2>
+            <div class="source-index">
+                <a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data/blob/master/README.md" target="_blank" rel="noopener noreferrer">Architecture &amp; setup <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data/blob/master/src/pos_simulation/bronze_writer.py" target="_blank" rel="noopener noreferrer">Kafka consumer &amp; rejected events <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data/blob/master/src/spark/bronze_to_silver.py" target="_blank" rel="noopener noreferrer">Spark transformations <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data/blob/master/src/airflow/data_cleaning_dag.py" target="_blank" rel="noopener noreferrer">Quality-check DAG <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data/blob/master/src/warehouse/schema.sql" target="_blank" rel="noopener noreferrer">Warehouse schema <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+        <section class="cta-section" aria-labelledby="contact-title">
+            <h2 class="cta-title" id="contact-title">Build a clearer path from data to decisions.</h2>
+            <p>Interested in ingestion, data quality, or analytical warehouse design? Let’s talk about the system you need.</p>
+            <div class="cta-buttons"><a href="../index.html#contact" class="cta-btn cta-primary">Open a channel ↗</a><a href="https://github.com/braeson-nyahera/Kenya-Retail-Market-Intelligence-Data" class="cta-btn cta-secondary" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
+        </section>
+        <section class="section" aria-labelledby="related-title">
+            <h2 class="section-title" id="related-title">More from the registry.</h2>
+            <div class="project-nav">
+                <a href="nairobi-air-quality-pipeline.html" class="project-link"><h3>Nairobi Air Quality Pipeline</h3><p>OpenAQ observations, mapped Airflow tasks, and Cassandra storage.</p></a>
+                <a href="smarthealth.html" class="project-link"><h3>SmartHealth</h3><p>Health metrics and wellness trends through a Flutter dashboard.</p></a>
+                <a href="mindmate.html" class="project-link"><h3>MindMate</h3><p>Courses, tutor connections, and learning progress in one workspace.</p></a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><span>© 2026 BRAESON NYAHERA</span><span>SYS_001 / END OF PROJECT RECORD</span><a href="../index.html#work">BACK TO REGISTRY ↑</a></div></footer>
+    <script src="../script.js" defer></script>
+</body>
+</html>

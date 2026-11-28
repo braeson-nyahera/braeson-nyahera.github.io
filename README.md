@@ -14,7 +14,8 @@ by GitHub Pages or any static web host.
 
 - A working local pipeline demo: six sample orders pass through ingestion,
   validation, normalization/deduplication, and daily revenue aggregation.
-- A project registry linking to the SmartHealth, MindMate, and Let's Bite case studies.
+- A project registry led by Kenya Retail Market Intelligence and Nairobi Air Quality
+  Pipeline, followed by the SmartHealth and MindMate case studies.
 - An operator profile, capability manifest, Medium articles, and contact form.
 - Dark instrument and light paper themes, with the visitor's preference saved locally.
 - Responsive navigation, keyboard focus, reduced-motion support, and a usable
@@ -44,5 +45,6 @@ real messages.
 ## Validation
 
 `node --check script.js` checks JavaScript syntax. The redesign was also verified
-in headless Chrome at 1440, 768, 375, and 320 pixels across all four pages. See
-[DESIGN.md](DESIGN.md#verification) for interaction checks and their limits.
+in headless Chrome at 1440, 768, 375, and 320 pixels. The project registry and
+case studies are checked for responsive layout, working local links, metadata,
+keyboard navigation, and dark/paper theme support.
